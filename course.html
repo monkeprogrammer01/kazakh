@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Курс — TASPA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">T<span class="accent">A</span>SPA</div>
+        <div class="tag" data-i18n="tagline">Өзге тілдің бәрін біл, өз тіліңді құрметте</div>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link" data-i18n="navHome">Басты бет</a>
+        <a href="courses.html" class="nav-link" data-i18n="navCourses">Курстар</a>
+        <a href="#" class="nav-link" data-i18n="navAbout">Біз туралы</a>
+      </nav>
+      <div class="lang-switch">
+        <button onclick="setLang('kz')">🇰🇿</button>
+        <button onclick="setLang('ru')">🇷🇺</button>
+        <button onclick="setLang('en')">🇬🇧</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="course-container">
+      <!-- course content injected by script.js -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <strong>TASPA</strong></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

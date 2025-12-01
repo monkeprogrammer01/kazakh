@@ -1,0 +1,129 @@
+/* ===== Контейнер формы ===== */
+.auth-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    font-family: Inter, sans-serif;
+}
+
+/* ===== Вкладки ===== */
+.auth-tabs {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+.auth-tabs button {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.auth-tabs button.active {
+    background: var(--brand);
+    color: white;
+}
+
+/* ===== Форма ===== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.auth-form.hidden {
+    display: none;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+.auth-form.show {
+    display: flex;
+    opacity: 1;
+    max-height: 1000px; /* достаточно для всех полей */
+}
+
+/* ===== Поля ===== */
+.auth-form input,
+.auth-form select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    outline: none;
+    font-size: 14px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+.auth-form input:focus,
+.auth-form select:focus {
+    border-color: var(--brand-dark);
+    box-shadow: 0 0 8px rgba(15,181,163,0.2);
+}
+
+/* ===== Кнопки ===== */
+.auth-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+#login-submit {
+    background: var(--brand);
+    color: white;
+}
+#login-submit:hover {
+    background: var(--brand-dark);
+}
+#register-submit {
+    background: rgba(15,181,163,0.1);
+    color: var(--ink);
+}
+#register-submit:hover {
+    background: var(--brand);
+    color: white;
+}
+
+/* ===== Сообщения ===== */
+.auth-msg {
+    font-weight: 600;
+    color: var(--brand-dark);
+    min-height: 20px;
+}
+
+/* ===== Блок учителя ===== */
+.teacher-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.4s ease;
+}
+.teacher-fields.hidden {
+    display: none;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+.teacher-fields.show {
+    display: flex;
+    max-height: 1000px;
+    opacity: 1;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 500px){
+    .auth-container {
+        margin: 20px;
+        padding: 20px;
+    }
+    .auth-tabs button {
+        padding: 10px 0;
+    }
+}

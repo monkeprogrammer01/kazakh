@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="kz">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title data-i18n="title">Taspa: Қазақ тілі платформасы</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <div class="logo">T<span class="accent">A</span>SPA</div>
+            <div class="tag" data-i18n="tagline">Өзге тілдің бәрін біл, өз тіліңді құрметте</div>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active" data-i18n="navHome">Басты бет</a>
+            <a href="courses.html" class="nav-link" data-i18n="navCourses">Курстар</a>
+            <button class="btn ghost" onclick="openLogin()">Кіру</button>
+
+
+        </nav>
+        <div class="lang-switch">
+
+            <button onclick="setLang('kz')">🇰🇿</button>
+            <button onclick="setLang('ru')">🇷🇺</button>
+            <button onclick="setLang('en')">🇬🇧</button>
+        </div>
+    </div>
+    <div class="header-actions">
+
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <h1 data-i18n="heroTitle">Оқуды жеңілдетеміз. Қазақ тілді — TASPA-да.</h1>
+                <p data-i18n="heroText">Интерактивті видео-сабақтар, дайын курстар және мұғалімдерге арналған
+                    мүмкіндіктер.</p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="courses.html" data-i18n="btnCourses">Курстарды қарау</a>
+                    <a class="btn ghost" href="#how" data-i18n="btnHow">Қалай жұмыс істейді</a>
+                </div>
+            </div>
+            <div class="hero-preview">
+                <img src="hero-image.png" height="300px" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how" class="container how">
+        <h2 data-i18n="howTitle">Қалай жұмыс істейді</h2>
+        <div class="features">
+            <div class="feature">
+                <h3 data-i18n="features1">Бейне-сабақтар</h3>
+                <p data-i18n="features1Text">Қысқа видеолар, практикалық тапсырмалар және тесттер — тиімді оқу үшін.</p>
+            </div>
+            <div class="feature">
+                <h3 data-i18n="features2">Мұғалімдер үшін</h3>
+                <p data-i18n="features2Text">Мұғалімдер курстар жасап, оқушыларға ұсына алады.</p>
+            </div>
+            <div class="feature">
+                <h3 data-i18n="features3">Қарапайым прототип</h3>
+                <p data-i18n="features3Text">Браузерде жұмыс істейді — серверді орнатудың қажеті жоқ.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Courses Section -->
+    <section class="container sample-courses">
+        <h2 data-i18n="popularCourses">Танымал курстар</h2>
+        <div class="grid" id="home-courses">
+            <div class="card">
+                <img src="course3.png" alt="">
+                <h3>Қазақ тілі A1</h3>
+                <p>Бастапқы деңгей, негізгі сөздер мен тіркестер.</p>
+            </div>
+            <div class="card">
+                <img src="course2.jpeg" alt="">
+                <h3>Қазақ тілі A2</h3>
+                <p>Сөйлеу дағдыларын жетілдіру және қарапайым мәтіндерді оқу.</p>
+            </div>
+            <div class="card">
+                <img src="course3.jpeg" alt="">
+                <h3>Қазақ тілі B1</h3>
+                <p>Күрделі мәтіндер мен пікірталастар үшін дайындық.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div>© <strong>TASPA</strong> — Қазақ тілін үйрену платформасы</div>
+    </div>
+</footer>
+
+<script src="script.js">
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const chatBox = document.getElementById("chat-box");
+        const chatInput = document.getElementById("chat-input");
+        const chatSend = document.getElementById("chat-send");
+
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Показываем сообщение пользователя
+            const userMsg = document.createElement("div");
+            userMsg.className = "chat-msg user";
+            userMsg.textContent = message;
+            chatBox.appendChild(userMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            chatInput.value = "";
+
+            // Показываем "typing..."
+            const botMsg = document.createElement("div");
+            botMsg.className = "chat-msg bot";
+            botMsg.textContent = "Жауап жүктелуде...";
+            chatBox.appendChild(botMsg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const res = await fetch("http://localhost:8000/send_message", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({message})
+                });
+                const data = await res.json();
+                // Твой сервер возвращает { message: "ответ GPT" }
+                botMsg.textContent = data.message || "Жауап жоқ";
+            } catch (err) {
+                botMsg.textContent = "Қате: " + err.message;
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        chatSend.addEventListener("click", sendMessage);
+        chatInput.addEventListener("keydown", e => {
+            if (e.key === "Enter") sendMessage();
+        });
+    });
+
+</script>
+</body>
+</html>

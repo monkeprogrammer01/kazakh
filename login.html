@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="kz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кіру / Тіркелу — TASPA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <div class="logo">T<span class="accent">A</span>SPA</div>
+            <div class="tag" data-i18n="tagline">Өзге тілдің бәрін біл, өз тіліңді құрметте</div>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active" data-i18n="navHome">Басты бет</a>
+            <a href="courses.html" class="nav-link" data-i18n="navCourses">Курстар</a>
+            <button class="btn ghost" onclick="openLogin()">Кіру</button>
+
+
+        </nav>
+        <div class="lang-switch">
+
+            <button onclick="setLang('kz')">🇰🇿</button>
+            <button onclick="setLang('ru')">🇷🇺</button>
+            <button onclick="setLang('en')">🇬🇧</button>
+        </div>
+    </div>
+    <div class="header-actions">
+
+    </div>
+</header>
+
+  <main>
+    <div class="auth-container">
+      <div class="auth-tabs">
+        <button id="login-tab" class="active" onclick="switchAuthTab('login')">Кіру</button>
+        <button id="register-tab" onclick="switchAuthTab('register')">Тіркелу</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Құпия сөз" required>
+        <button type="submit" id="login-submit">Кіру</button>
+        <div class="auth-msg" id="login-msg"></div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden">
+        <input type="text" placeholder="Толық аты-жөніңіз" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Құпия сөз" required>
+        <select id="role-select" required>
+          <option value="">Қолданушы</option>
+          <option value="student">Оқушы</option>
+          <option value="teacher">Мұғалім</option>
+        </select>
+
+        <!-- Дополнительные поля для учителей -->
+        <div id="teacher-fields" class="teacher-fields hidden">
+          <input type="text" placeholder="Дипломы / Біліктілік" >
+          <input type="text" placeholder="Жұмыс тәжірибесі (жылдар)" >
+          <input type="text" placeholder="Курстың бағыты / Мамандығы" >
+          <input placeholder="Қосымша ақпарат" rows="3"></input>
+        </div>
+
+        <button type="submit" id="register-submit">Тіркелу</button>
+        <div class="auth-msg" id="register-msg"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <strong>TASPA</strong> — Қазақ тілін үйрену платформасы</div>
+    </div>
+  </footer>
+
+  <script>
+    // Вкладки
+    function switchAuthTab(tab) {
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+        const loginTab = document.getElementById("login-tab");
+        const registerTab = document.getElementById("register-tab");
+
+        if(tab === 'login') {
+            loginForm.classList.remove("hidden");
+            registerForm.classList.add("hidden");
+            loginTab.classList.add("active");
+            registerTab.classList.remove("active");
+        } else {
+            loginForm.classList.add("hidden");
+            registerForm.classList.remove("hidden");
+            loginTab.classList.remove("active");
+            registerTab.classList.add("active");
+        }
+    }
+
+    // Показать/скрыть поля для учителя
+    const roleSelect = document.getElementById("role-select");
+    const teacherFields = document.getElementById("teacher-fields");
+    roleSelect.addEventListener("change", ()=>{
+        if(roleSelect.value === "teacher"){
+            teacherFields.classList.remove("hidden");
+        } else {
+            teacherFields.classList.add("hidden");
+        }
+    });
+
+    // Простейший пример обработки
+    document.getElementById("login-form").addEventListener("submit", e=>{
+        e.preventDefault();
+        document.getElementById("login-msg").textContent="Кіру сәтті өтті!";
+    });
+    document.getElementById("register-form").addEventListener("submit", e=>{
+        e.preventDefault();
+        document.getElementById("register-msg").textContent="Тіркелу сәтті өтті!";
+    });
+  </script>
+</body>
+</html>
