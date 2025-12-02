@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="kz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кіру / Тіркелу — TASPA</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="auth.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кіру / Тіркелу — TASPA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
 </head>
 <body>
 <header class="site-header">
@@ -33,53 +33,55 @@
     </div>
 </header>
 
-  <main>
+<main>
     <div class="auth-container">
-      <div class="auth-tabs">
-        <button id="login-tab" class="active" onclick="switchAuthTab('login')">Кіру</button>
-        <button id="register-tab" onclick="switchAuthTab('register')">Тіркелу</button>
-      </div>
-
-      <!-- Login Form -->
-      <form id="login-form" class="auth-form">
-        <input type="email" placeholder="Email" required>
-        <input type="password" placeholder="Құпия сөз" required>
-        <button type="submit" id="login-submit">Кіру</button>
-        <div class="auth-msg" id="login-msg"></div>
-      </form>
-
-      <!-- Register Form -->
-      <form id="register-form" class="auth-form hidden">
-        <input type="text" placeholder="Толық аты-жөніңіз" required>
-        <input type="email" placeholder="Email" required>
-        <input type="password" placeholder="Құпия сөз" required>
-        <select id="role-select" required>
-          <option value="">Қолданушы</option>
-          <option value="student">Оқушы</option>
-          <option value="teacher">Мұғалім</option>
-        </select>
-
-        <!-- Дополнительные поля для учителей -->
-        <div id="teacher-fields" class="teacher-fields hidden">
-          <input type="text" placeholder="Дипломы / Біліктілік" >
-          <input type="text" placeholder="Жұмыс тәжірибесі (жылдар)" >
-          <input type="text" placeholder="Курстың бағыты / Мамандығы" >
-          <input placeholder="Қосымша ақпарат" rows="3"></input>
+        <div class="auth-tabs">
+            <button id="login-tab" class="active" onclick="switchAuthTab('login')">Кіру</button>
+            <button id="register-tab" onclick="switchAuthTab('register')">Тіркелу</button>
         </div>
 
-        <button type="submit" id="register-submit">Тіркелу</button>
-        <div class="auth-msg" id="register-msg"></div>
-      </form>
-    </div>
-  </main>
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Құпия сөз" required>
+            <button type="submit" id="login-submit">Кіру</button>
+            <div class="auth-msg" id="login-msg"></div>
+        </form>
 
-  <footer class="site-footer">
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+            <input type="text" placeholder="Толық аты-жөніңіз" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Құпия сөз" required>
+            <select id="role-select" required>
+                <option value="">Қолданушы</option>
+                <option value="student">Оқушы</option>
+                <option value="teacher">Мұғалім</option>
+            </select>
+
+            <!-- Дополнительные поля для учителей -->
+            <div id="teacher-fields" class="teacher-fields hidden">
+                <label>Диплом (PDF, JPG):</label>
+                <input type="file" placeholder="Дипломы / Біліктілік">
+                <label>Түйіндеме</label>
+                <input type="file" accept=".pdf, .jpg, .jpeg, .png">
+                <input type="text" placeholder="Курстың бағыты / Мамандығы">
+                <input placeholder="Қосымша ақпарат" rows="3"></input>
+            </div>
+
+            <button type="submit" id="register-submit">Тіркелу</button>
+            <div class="auth-msg" id="register-msg"></div>
+        </form>
+    </div>
+</main>
+
+<footer class="site-footer">
     <div class="container">
-      <div>© <strong>TASPA</strong> — Қазақ тілін үйрену платформасы</div>
+        <div>© <strong>TASPA</strong> — Қазақ тілін үйрену платформасы</div>
     </div>
-  </footer>
+</footer>
 
-  <script>
+<script>
     // Вкладки
     function switchAuthTab(tab) {
         const loginForm = document.getElementById("login-form");
@@ -87,7 +89,7 @@
         const loginTab = document.getElementById("login-tab");
         const registerTab = document.getElementById("register-tab");
 
-        if(tab === 'login') {
+        if (tab === 'login') {
             loginForm.classList.remove("hidden");
             registerForm.classList.add("hidden");
             loginTab.classList.add("active");
@@ -103,8 +105,8 @@
     // Показать/скрыть поля для учителя
     const roleSelect = document.getElementById("role-select");
     const teacherFields = document.getElementById("teacher-fields");
-    roleSelect.addEventListener("change", ()=>{
-        if(roleSelect.value === "teacher"){
+    roleSelect.addEventListener("change", () => {
+        if (roleSelect.value === "teacher") {
             teacherFields.classList.remove("hidden");
         } else {
             teacherFields.classList.add("hidden");
@@ -112,14 +114,14 @@
     });
 
     // Простейший пример обработки
-    document.getElementById("login-form").addEventListener("submit", e=>{
+    document.getElementById("login-form").addEventListener("submit", e => {
         e.preventDefault();
-        document.getElementById("login-msg").textContent="Кіру сәтті өтті!";
+        document.getElementById("login-msg").textContent = "Кіру сәтті өтті!";
     });
-    document.getElementById("register-form").addEventListener("submit", e=>{
+    document.getElementById("register-form").addEventListener("submit", e => {
         e.preventDefault();
-        document.getElementById("register-msg").textContent="Тіркелу сәтті өтті!";
+        document.getElementById("register-msg").textContent = "Тіркелу сәтті өтті!";
     });
-  </script>
+</script>
 </body>
 </html>

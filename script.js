@@ -68,13 +68,68 @@ const COURSES = [
         lessons: [
             {
                 id: "a1-1",
-                title: "Сәлемдесу және қоштасу",
-                video: "https://www.youtube.com/embed/2Vv-BfVoq4g",
-                text: "Бұл сабақта негізгі сәлемдесу сөздері: Сәлем! Қайырлы күн!...",
+                title: "Шылау және оның түрлері",
+                video: "https://www.youtube.com/embed/spmF2fpqOSs?si=FzPkUOr2VY7BuCMz",
+                text: "Шылау – сөздерді немесе сөйлемдерді өзара байланыстыратын, бірақ өздігінен мағына бермейтін көмекші сөздер.",
                 quiz: [
-                    {q: "Қазақша 'сәлем' деген не?", choices: ["Сәлем", "Hola", "Hello"], answer: 0},
-                    {q: "'Рахмет' деген не?", choices: ["Рахмет", "Gracias", "Merci"], answer: 0}
+                    {
+                        q: "Шылау түрлерін табыңыз. Және, үшін, ғана",
+                        choices: [
+                            "Талғаулықты, ыңғайлас, толымсыз",
+                            "Сөз тудырушы, сөз түрлендіруші, жалғау",
+                            "Қарсылықты, демеулік, оқшау",
+                            "Жалғаулық, септеулік, демеулік",
+                            "Одағай, еліктеу сөз, үстеу"
+                        ],
+                        answer: 3
+                    },
+                    {
+                        q: "Шылау қатысқан сөйлемді анықтаңыз.",
+                        choices: [
+                            "Оның ойын кейін білдім.",
+                            "Гүлсім оны бұрын көрмеген екен.",
+                            "Одан бұрын хабарды жеткізіпті.",
+                            "Әрі жығыл десең, бері жығылады.",
+                            "Бірге жатқан момындарға күн көрсетпейді."
+                        ],
+                        answer: 3
+                    },
+                    {
+                        q: "Шылауға тән емес ерекшелікті табыңыз.",
+                        choices: [
+                            "Толық лексикалық мағынасы болмайды.",
+                            "Түрленбейді.",
+                            "Адамның әр түрлі көңіл-күйін білдіреді.",
+                            "Сөйлем мүшесі бола алмайды.",
+                            "Сөздерді байланыстырады не толық мағыналы сөзге қосымша мән үстейді."
+                        ],
+                        answer: 2
+                    },
+                    {
+                        q: "«Сайын, қарай, соң, қабат» шылаулары қандай шылау тобына жатады?",
+                        choices: [
+                            "Қарсылықты",
+                            "Демеулік",
+                            "Талғаулықты",
+                            "Шартты",
+                            "Септеулік"
+                        ],
+                        answer: 4
+                    },
+                    {
+                        q: "«-ды» шылауы қай сөзде нақтылау мәнді демеулік шылау болып тұр?",
+                        choices: [
+                            "Қараған(ды) жер.",
+                            "Ол көргенін айтқан(ды).",
+                            "Бала қаз(ды) қуды.",
+                            "Әуелі қатты ұялып қысыл(ды).",
+                            "Бар(ды) бағалай біл."
+                        ],
+                        answer: 1
+                    }
                 ]
+
+
             },
             {
                 id: "a1-2",
@@ -109,10 +164,22 @@ const COURSES = [
 ];
 
 // ====== Утилиты ======
-function el(q) { return document.querySelector(q); }
-function elAll(q) { return document.querySelectorAll(q); }
-function qs(name) { return new URLSearchParams(location.search).get(name); }
-function findCourseById(id) { return COURSES.find(c => c.id === id); }
+function el(q) {
+    return document.querySelector(q);
+}
+
+function elAll(q) {
+    return document.querySelectorAll(q);
+}
+
+function qs(name) {
+    return new URLSearchParams(location.search).get(name);
+}
+
+function findCourseById(id) {
+    return COURSES.find(c => c.id === id);
+}
+
 function markLessonCompleted(lessonId) {
     const done = JSON.parse(localStorage.getItem("taspa_done") || "[]");
     if (!done.includes(lessonId)) {
@@ -120,6 +187,7 @@ function markLessonCompleted(lessonId) {
         localStorage.setItem("taspa_done", JSON.stringify(done));
     }
 }
+
 function isLessonDone(lessonId) {
     const done = JSON.parse(localStorage.getItem("taspa_done") || "[]");
     return done.includes(lessonId);
